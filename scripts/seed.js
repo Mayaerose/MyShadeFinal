@@ -1,4 +1,4 @@
-// Loads the PROPOSED foundation matches into MongoDB so the API has something to read.
+// Loads the PROPOSED matches (foundation, concealer, blush...) into MongoDB so the API has something to read.
 //   npm run seed:dry   -> shows what would be saved (no database needed)
 //   npm run seed       -> saves it
 // Every record is saved as "needs-review". Nothing counts as verified until you approve it
@@ -18,7 +18,7 @@ rows.forEach(r => {
     products.set(key, {
       brandName: r.brand_name.trim(),
       productName: r.product_line.trim(),
-      category: 'foundation',
+      category: blank(r.category) || 'foundation', // the CSV's category column (foundation if it's empty)
       shadeName: r.shade_name.trim(),
       brandDepthLabel: blank(r.brand_depth_label),
       brandUndertone: blank(r.brand_undertone),
@@ -34,7 +34,10 @@ rows.forEach(r => {
 })
 
 function report () {
-  console.log(products.size + ' proposed foundation shades from ' + rows.length + ' rows')
+  console.log(products.size + ' proposed shades from ' + rows.length + ' rows')
+  const perCategory = {}
+  products.forEach(p => { perCategory[p.category] = (perCategory[p.category] || 0) + 1 })
+  console.log('Shades per category:', perCategory)
   const perLevel = {}
   for (let level = 1; level <= 10; level++) {
     const brands = new Set()

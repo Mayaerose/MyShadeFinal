@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The makeup you saved from your looks.">
+  <title>Saved | Full-Look Makeup Matcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <a class="brand-link" href="index.html">Full Look</a>
+    <nav aria-label="Main">
+      <a href="index.html">Choose your tone</a>
+      <a href="recommendations.html">Your looks</a>
+      <a href="saved.html" aria-current="page">Saved</a>
+      <span class="account" id="account-links"></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="title">Saved</h1>
+    <div class="status" id="saved-login" hidden>
+      <h2>Log in to see your saved products</h2>
+      <p><a href="login.html?next=/saved.html">Log in</a> or <a href="signup.html?next=/saved.html">make an account</a> to save the makeup you like.</p>
+    </div>
+
+    <div class="status saved-empty" id="saved-empty" hidden>
+      <h2>Nothing saved yet</h2>
+      <p>Press Save on any product in <a href="index.html">your looks</a> and it will show up here.</p>
+    </div>
+    <ul class="cards" id="saved-list"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <p class="small">Your saved products are kept in your account, so they show up on any device you log in on.</p>
+  </footer>
+
+  <!-- the layout of ONE saved card. Filled in by js/saved.js. -->
+  <template id="saved-template">
+    <li class="card">
+      <div class="card-body">
+        <p class="label card-brand"></p>
+        <h3 class="card-product"></h3>
+        <p class="card-shade"></p>
+        <p class="card-meta card-category"></p>
+        <div class="card-links"></div>
+        <button type="button" class="btn btn-plain btn-small card-save">Remove</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/saved-store.js"></script>
+  <script src="js/saved.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

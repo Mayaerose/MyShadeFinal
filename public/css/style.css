@@ -114,7 +114,8 @@ a { color: #000; }
 
 .toolbar { margin-top: 18px; }
 .categories { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; padding: 0; list-style: none; }
-button[aria-pressed='true'] { background: #000; color: #fff; }
+button[aria-pressed='true'],
+.btn-plain[aria-pressed='true']:hover { background: #000; color: #fff; } /* the picked category stays black, even on hover */
 button:disabled { color: #777; border-style: dashed; border-color: #777; cursor: not-allowed; background: #fff; }
 
 .check { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 12px 0; }
@@ -148,6 +149,20 @@ button:disabled { color: #777; border-style: dashed; border-color: #777; cursor:
 .badge { display: inline-block; align-self: flex-start; border: 1px solid #000; padding: 1px 6px; font-size: 0.6rem; margin: 10px 0; }
 .badge-unverified { border-style: dashed; }
 .card-links { margin-top: auto; padding-top: 10px; border-top: 1px dashed #ccc; display: flex; gap: 16px; font-size: 0.7rem; }
+.card-save { align-self: flex-start; margin-top: 10px; }
+.saved-empty a { color: #000; }
+
+/* log in and sign up */
+.account { display: flex; gap: 12px; align-items: center; }
+.account-email { text-transform: none; }
+.auth { max-width: 420px; }
+.auth-form { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.auth-form input { font: inherit; text-transform: none; padding: 10px 12px; border: 1px solid #000; border-radius: 0; margin-bottom: 10px; }
+.auth-form .btn { margin-top: 8px; }
+.hint { margin: -6px 0 10px; text-transform: none; }
+.auth-error { border: 1px dashed #000; padding: 10px 12px; margin: 0 0 8px; text-transform: none; }
+.auth-error[hidden] { display: none; }
+.auth-switch { text-align: center; margin-top: 18px; }
 
 /* forms and buttons */
 .btn {
