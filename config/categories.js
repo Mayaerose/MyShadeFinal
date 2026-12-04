@@ -1,5 +1,4 @@
-// The makeup categories the API understands.
-// "ready" = we have (or plan to have) reviewed data for it in the first demo.
+// categories.js: the makeup categories the app knows about. ready = it has data for Demo Day.
 module.exports = [
   { id: 'foundation', label: 'Foundation', ready: true },
   { id: 'concealer',  label: 'Concealer',  ready: true },

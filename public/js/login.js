@@ -1,45 +1,58 @@
-// Login and signup pages: send the form to the API, then go back to where the user came from.
-// The form's data-action says which one: "login" or "signup".
+// login.js: on the Log in and Sign up pages, sends the form to the server and goes back where you came from.
 
 var authForm = document.querySelector('#auth-form')
 var authError = document.querySelector('#auth-error')
 
-// where to go after logging in. Only pages on this site, so a link can't send people somewhere else.
-function nextPage () {
+// the form says which page this is: data-action="login" or data-action="signup"
+var action = authForm.dataset.action
+
+// where to go after logging in (the ?next= part of the address). Only pages on this site are allowed.
+function pageToGoBackTo() {
   var next = new URLSearchParams(location.search).get('next')
-  if (next && next.charAt(0) === '/' && next.charAt(1) !== '/' && next.charAt(1) !== '\\') return next
+  var isOurPage = next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
+  if (isOurPage) {
+    return next
+  }
   return 'saved.html'
 }
 
-// keep ?next= when switching between the login and signup pages
+// show a problem in the box above the button, like "Email or password is not right."
+function showError(message) {
+  authError.textContent = message
+  authError.hidden = false
+}
+
+// keep the ?next= part when switching between Log in and Sign up
 document.querySelectorAll('.keep-next').forEach(function (link) {
-  link.href += location.search
+  link.href = link.href + location.search
 })
 
 authForm.addEventListener('submit', function (event) {
-  event.preventDefault()
+  event.preventDefault() // stop the page from reloading
   authError.hidden = true
 
-  var response
-  fetch('/api/' + authForm.dataset.action, {
+  var response // kept so we can check it worked in the next step
+
+  fetch('/api/' + action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: authForm.email.value, password: authForm.password.value })
+    body: JSON.stringify({
+      email: authForm.email.value,
+      password: authForm.password.value
+    })
   })
     .then(function (res) {
       response = res
       return res.json()
     })
     .then(function (data) {
-      if (!response.ok) {
-        authError.textContent = data.message || 'Something went wrong. Please try again.'
-        authError.hidden = false
-        return
+      if (response.ok) {
+        location.href = pageToGoBackTo()
+      } else {
+        showError(data.message || 'Something went wrong. Please try again.')
       }
-      location.href = nextPage()
     })
     .catch(function () {
-      authError.textContent = 'We could not reach the server. Please try again.'
-      authError.hidden = false
+      showError('We could not reach the server. Please try again.')
     })
 })

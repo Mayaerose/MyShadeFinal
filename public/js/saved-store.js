@@ -1,54 +1,88 @@
-// Saved products: kept in the logged-in user's account (the /api/saved routes).
-// Used by the "Your looks" page (Save buttons) and the "Saved" page.
+// saved-store.js: shared Save-button helpers that talk to the /api/saved routes for the logged-in user.
 
-var savedIds = null // null = not logged in. Otherwise a Set of the saved product ids.
+// null = not logged in. Otherwise a list of the ids of the products this person saved.
+var savedIds = null
 
-// ask the server what this user has saved. Always finishes (never fails): logged out -> null.
-function loadSavedIds () {
+// ask the server who's logged in and what they saved. Logged out = savedIds stays null.
+function loadSavedIds() {
   return fetch('/api/me')
-    .then(function (res) { return res.json() })
-    .then(function (me) {
-      if (!me.user) return null // not logged in, so there is nothing to load
+    .then(function (res) {
+      return res.json()
+    })
+    .then(function (data) {
+      if (!data.user) {
+        return null // not logged in, nothing to load
+      }
       return fetch('/api/saved')
-        .then(function (res) { return res.json() })
-        .then(function (data) {
-          return new Set(data.results.map(function (item) { return item.id }))
+        .then(function (res) {
+          return res.json()
+        })
+        .then(function (savedData) {
+          return savedData.results.map(function (product) {
+            return product.id
+          })
         })
     })
-    .catch(function () { return null })
+    .catch(function () {
+      return null // server problem: act like we're logged out
+    })
     .then(function (ids) {
       savedIds = ids
-      return ids
     })
 }
 
-function isSaved (id) {
-  return Boolean(savedIds) && savedIds.has(id)
+// true if this product is saved
+function isSaved(id) {
+  if (!savedIds) {
+    return false
+  }
+  return savedIds.includes(id)
 }
 
-// send someone to log in, then bring them back to this page
-function goToLogin () {
-  location.href = 'login.html?next=' + encodeURIComponent(location.pathname + location.search)
+// go to the login page, and come back to this page after logging in
+function goToLogin() {
+  var thisPage = location.pathname + location.search
+  location.href = 'login.html?next=' + encodeURIComponent(thisPage)
 }
 
-// save it if it isn't saved, remove it if it is. Gives back true when it ends up saved.
-function toggleSaved (id) {
+// save the product, or un-save it if it's already saved. Gives back true if it's now saved.
+function toggleSaved(id) {
   var wasSaved = isSaved(id)
-  return fetch('/api/saved/' + encodeURIComponent(id), { method: wasSaved ? 'DELETE' : 'POST' })
+  var method = 'POST' // POST = save
+  if (wasSaved) {
+    method = 'DELETE' // DELETE = un-save
+  }
+
+  return fetch('/api/saved/' + id, { method: method })
     .then(function (res) {
+      // logged out since the page opened
       if (res.status === 401) {
         goToLogin()
         return wasSaved
       }
-      if (!res.ok) throw new Error('save failed')
-      if (wasSaved) savedIds.delete(id)
-      else savedIds.add(id)
+      if (!res.ok) {
+        throw new Error('save failed')
+      }
+
+      // update our list to match
+      if (wasSaved) {
+        savedIds = savedIds.filter(function (savedId) {
+          return savedId !== id
+        })
+      } else {
+        savedIds.push(id)
+      }
       return !wasSaved
     })
 }
 
-// show a Save button as saved (black) or not saved
-function showSaveState (button, saved) {
-  button.setAttribute('aria-pressed', saved ? 'true' : 'false')
-  button.textContent = saved ? 'Saved ✓' : 'Save'
+// make a Save button look saved (black, "Saved ✓") or not saved (white, "Save")
+function showSaveState(button, saved) {
+  if (saved) {
+    button.classList.add('picked')
+    button.textContent = 'Saved ✓'
+  } else {
+    button.classList.remove('picked')
+    button.textContent = 'Save'
+  }
 }

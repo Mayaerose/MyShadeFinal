@@ -1,3 +1,4 @@
+# .gitignore: files Git should never track or push to GitHub.
 node_modules
 .env
 .DS_Store

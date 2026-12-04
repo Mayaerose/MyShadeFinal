@@ -1,10 +1,11 @@
+<!-- home page -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Choose your skin tone and get makeup recommendations that are made to show up and blend on you.">
-  <title>Choose your tone | Full-Look Makeup Matcher</title>
+  <title>Choose your tone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -12,13 +13,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
+  <!-- top menu -->
   <header class="topbar">
     <a class="brand-link" href="index.html">Full Look</a>
-    <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Choose your tone</a>
-      <a href="recommendations.html">Your looks</a>
+    <nav>
+      <a href="index.html" class="current">Choose your tone</a>
       <a href="saved.html">Saved</a>
       <span class="account" id="account-links"></span>
     </nav>
@@ -27,124 +26,134 @@
   <main id="main" class="wrap wrap-wide">
     <div class="home">
 
-      <section class="home-left" aria-labelledby="page-title">
+      <section class="home-left">
         <h1 class="title" id="page-title">Choose your tone</h1>
         <p>Select the swatch closest to your skin. We'll show makeup that is made to blend and show up on you.</p>
 
-        <form class="tone-form" id="tone-form" action="recommendations.html" method="get">
+        <form id="tone-form" action="recommendations.html" method="get">
           <fieldset class="tones">
-            <legend class="sr-only">Skin tone, from lightest (01) to deepest (10)</legend>
-          <label class="swatch" style="--hex: #f6ede4; --ink: #1a1816">
-            <input type="radio" name="tone" value="1" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 01</span>
-              <span class="chip-number">01</span>
-              <span class="chip-hex">#f6ede4</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #f3e7db; --ink: #1a1816">
-            <input type="radio" name="tone" value="2" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 02</span>
-              <span class="chip-number">02</span>
-              <span class="chip-hex">#f3e7db</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #f7ead0; --ink: #1a1816">
-            <input type="radio" name="tone" value="3" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 03</span>
-              <span class="chip-number">03</span>
-              <span class="chip-hex">#f7ead0</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #eadaba; --ink: #1a1816">
-            <input type="radio" name="tone" value="4" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 04</span>
-              <span class="chip-number">04</span>
-              <span class="chip-hex">#eadaba</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #d7bd96; --ink: #1a1816">
-            <input type="radio" name="tone" value="5" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 05</span>
-              <span class="chip-number">05</span>
-              <span class="chip-hex">#d7bd96</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #a07e56; --ink: #1a1816">
-            <input type="radio" name="tone" value="6" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 06</span>
-              <span class="chip-number">06</span>
-              <span class="chip-hex">#a07e56</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #825c43; --ink: #ffffff">
-            <input type="radio" name="tone" value="7" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 07</span>
-              <span class="chip-number">07</span>
-              <span class="chip-hex">#825c43</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #604134; --ink: #ffffff">
-            <input type="radio" name="tone" value="8" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 08</span>
-              <span class="chip-number">08</span>
-              <span class="chip-hex">#604134</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #3a312a; --ink: #ffffff">
-            <input type="radio" name="tone" value="9" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 09</span>
-              <span class="chip-number">09</span>
-              <span class="chip-hex">#3a312a</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
-          <label class="swatch" style="--hex: #292420; --ink: #ffffff">
-            <input type="radio" name="tone" value="10" required>
-            <span class="chip">
-              <span class="chip-name tone-name">Shade 10</span>
-              <span class="chip-number">10</span>
-              <span class="chip-hex">#292420</span>
-              <span class="tone-state" aria-hidden="true"></span>
-            </span>
-          </label>
+            <!-- Shade 1 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="1" required>
+              <span class="chip tone-1">
+                <span class="chip-name">Shade 01</span>
+                <span class="chip-number">01</span>
+                <span class="chip-hex">#f6ede4</span>
+              </span>
+            </label>
+
+            <!-- Shade 2 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="2" required>
+              <span class="chip tone-2">
+                <span class="chip-name">Shade 02</span>
+                <span class="chip-number">02</span>
+                <span class="chip-hex">#f3e7db</span>
+              </span>
+            </label>
+
+            <!-- Shade 3 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="3" required>
+              <span class="chip tone-3">
+                <span class="chip-name">Shade 03</span>
+                <span class="chip-number">03</span>
+                <span class="chip-hex">#f7ead0</span>
+              </span>
+            </label>
+
+            <!-- Shade 4 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="4" required>
+              <span class="chip tone-4">
+                <span class="chip-name">Shade 04</span>
+                <span class="chip-number">04</span>
+                <span class="chip-hex">#eadaba</span>
+              </span>
+            </label>
+
+            <!-- Shade 5 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="5" required>
+              <span class="chip tone-5">
+                <span class="chip-name">Shade 05</span>
+                <span class="chip-number">05</span>
+                <span class="chip-hex">#d7bd96</span>
+              </span>
+            </label>
+
+            <!-- Shade 6 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="6" required>
+              <span class="chip tone-6">
+                <span class="chip-name">Shade 06</span>
+                <span class="chip-number">06</span>
+                <span class="chip-hex">#a07e56</span>
+              </span>
+            </label>
+
+            <!-- Shade 7 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="7" required>
+              <span class="chip tone-7">
+                <span class="chip-name">Shade 07</span>
+                <span class="chip-number">07</span>
+                <span class="chip-hex">#825c43</span>
+              </span>
+            </label>
+
+            <!-- Shade 8 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="8" required>
+              <span class="chip tone-8">
+                <span class="chip-name">Shade 08</span>
+                <span class="chip-number">08</span>
+                <span class="chip-hex">#604134</span>
+              </span>
+            </label>
+
+            <!-- Shade 9 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="9" required>
+              <span class="chip tone-9">
+                <span class="chip-name">Shade 09</span>
+                <span class="chip-number">09</span>
+                <span class="chip-hex">#3a312a</span>
+              </span>
+            </label>
+
+            <!-- Shade 10 -->
+            <label class="swatch">
+              <input type="radio" name="tone" value="10" required>
+              <span class="chip tone-10">
+                <span class="chip-name">Shade 10</span>
+                <span class="chip-number">10</span>
+                <span class="chip-hex">#292420</span>
+              </span>
+            </label>
+
           </fieldset>
 
-          <p class="small" id="selection-text" aria-live="polite">No tone selected yet</p>
+          <p class="small" id="selection-text">No tone selected yet</p>
           <div class="actions">
             <button type="button" class="link-btn" id="clear-button" hidden>Clear selection</button>
             <button type="submit" class="btn">See my looks</button>
           </div>
         </form>
 
-        <p class="small">Screens and lighting change how color looks. If you sit between two swatches, pick one now and try its neighbor on the next page. A selfie-based estimate is planned for a later version.</p>
+        <p class="small">Screens and lighting change how color looks. If you sit between two swatches, pick one, then try its neighbor on the next page.</p>
       </section>
 
+      <!-- right side: photo -->
       <aside class="home-photo">
-        <img src="assets/home-photo.jpg" alt="Two friends laughing with their faces pressed together">
+        <img src="assets/home-photo.jpg" alt="home photo">
       </aside>
 
     </div>
   </main>
 
   <footer class="site-footer">
-    <p class="small">Recommendations are potential matches based on a reviewed catalog, not guarantees.</p>
+    <p class="small">Recommendations are potential matches based on your skin tone. Every match links to the product!</p>
   </footer>
 
   <script src="js/tone-picker.js"></script>

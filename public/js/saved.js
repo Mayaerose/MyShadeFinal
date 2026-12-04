@@ -1,67 +1,87 @@
-// Saved page: shows the logged-in user's saved products, with a Remove button on each.
+// js for saved stuff 
 
 var savedList = document.querySelector('#saved-list')
 var savedEmpty = document.querySelector('#saved-empty')
 var savedLogin = document.querySelector('#saved-login')
 var savedTemplate = document.querySelector('#saved-template')
 
-function makeSavedCard (item) {
+// make one saved-product card by copying the <template> in the HTML
+function makeSavedCard(product) {
   var card = savedTemplate.content.firstElementChild.cloneNode(true)
-  card.querySelector('.card-brand').textContent = item.brand
-  card.querySelector('.card-product').textContent = item.productName
-  card.querySelector('.card-shade').textContent = item.shadeName
-  card.querySelector('.card-category').textContent = item.category
+  card.querySelector('.card-brand').textContent = product.brand
+  card.querySelector('.card-product').textContent = product.productName
+  card.querySelector('.card-shade').textContent = product.shadeName
+  card.querySelector('.card-category').textContent = product.category
 
-  if (item.productUrl) {
+  // the  link opens the brand's website in a new tab
+  if (product.productUrl) {
     var link = document.createElement('a')
-    link.href = item.productUrl
+    link.href = product.productUrl
     link.textContent = 'Product'
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
     card.querySelector('.card-links').appendChild(link)
   }
 
+  // the remove button un-saves it and takes the card away
   var removeButton = card.querySelector('.card-save')
-  removeButton.setAttribute('aria-label', 'Remove ' + item.brand + ' ' + item.shadeName)
+
   removeButton.addEventListener('click', function () {
     removeButton.disabled = true
-    fetch('/api/saved/' + encodeURIComponent(item.id), { method: 'DELETE' })
+
+    fetch('/api/saved/' + product.id, { method: 'DELETE' })
       .then(function (res) {
-        if (!res.ok) throw new Error('remove failed')
+        if (!res.ok) {
+          throw new Error('remove failed')
+        }
         card.remove()
-        savedEmpty.hidden = savedList.children.length > 0
+        // that was the last one: show "Nothing saved yet"
+        if (savedList.children.length === 0) {
+          savedEmpty.hidden = false
+        }
       })
       .catch(function () {
         removeButton.disabled = false
         removeButton.textContent = 'Try again'
       })
   })
+
   return card
 }
 
-var response
+// show "We could not load..." if proplem with server
+function showLoadError() {
+  savedEmpty.querySelector('h2').textContent = 'We could not load your saved products'
+  savedEmpty.querySelector('p').textContent = 'Check that the server is running, then refresh the page.'
+  savedEmpty.hidden = false
+}
+
+// checks who logged in and loads the prodcuts they have saved 
 fetch('/api/me')
-  .then(function (res) { return res.json() })
-  .then(function (me) {
-    if (!me.user) return null // not logged in
-    return fetch('/api/saved').then(function (res) {
-      response = res
-      return res.json()
-    })
+  .then(function (res) {
+    return res.json()
   })
   .then(function (data) {
-    if (!data) {
-      savedLogin.hidden = false // not logged in: show the "Log in" message
+    // not logged in: show the "Log in to see your saved products" box
+    if (!data.user) {
+      savedLogin.hidden = false
       return
     }
-    if (!response.ok) throw new Error('load failed')
-    data.results.forEach(function (item) {
-      savedList.appendChild(makeSavedCard(item))
-    })
-    savedEmpty.hidden = data.results.length > 0
+
+    return fetch('/api/saved')
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('load failed')
+        }
+        return res.json()
+      })
+      .then(function (savedData) {
+        savedData.results.forEach(function (product) {
+          savedList.appendChild(makeSavedCard(product))
+        })
+        if (savedData.results.length === 0) {
+          savedEmpty.hidden = false
+        }
+      })
   })
-  .catch(function () {
-    savedEmpty.querySelector('h2').textContent = 'We could not load your saved products'
-    savedEmpty.querySelector('p').textContent = 'Check that the server is running, then refresh the page.'
-    savedEmpty.hidden = false
-  })
+  .catch(showLoadError)

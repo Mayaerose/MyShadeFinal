@@ -1,6 +1,5 @@
-// The 10 skin tone swatches, in their set order. Level 1 to 10 is what gets stored and sent by the API.
-// hex = the exact colors from my other project (myShade). Do not change, reorder or rename them.
-// textColor = the text color that stays readable on that swatch (checked: 4.5 to 1 or better)
+// skinTones.js: the 10 skin tone swatches (same colors as myShade). Don't change, reorder or rename them.
+// level = the number saved and sent by the API. textColor = black or white, whichever is easier to read on that color.
 module.exports = [
   { level: 1,  name: 'Shade 01', hex: '#f6ede4', textColor: '#1a1816' },
   { level: 2,  name: 'Shade 02', hex: '#f3e7db', textColor: '#1a1816' },

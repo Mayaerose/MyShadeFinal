@@ -1,10 +1,11 @@
+<!-- recommendation page -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Makeup recommendations for your skin tone, with a link to every product.">
-  <title>Your looks | Full-Look Makeup Matcher</title>
+  <title>Your looks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -12,13 +13,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
+  <!-- top menu -->
   <header class="topbar">
     <a class="brand-link" href="index.html">Full Look</a>
-    <nav aria-label="Main">
+    <nav>
       <a href="index.html">Choose your tone</a>
-      <a href="recommendations.html" aria-current="page">Your looks</a>
       <a href="saved.html">Saved</a>
       <span class="account" id="account-links"></span>
     </nav>
@@ -29,68 +28,47 @@
 
     <h1 class="title" id="page-title">Your looks</h1>
 
-    <div class="range-head" id="chosen-chip" role="img" aria-label="Your selected tone">
+    <!-- the tone you picked -->
+    <div class="chosen-tone" id="chosen-tone">
       <span class="chip-name" id="chosen-name">Choose a tone</span>
       <span class="chip-number" id="chosen-number"></span>
       <span class="chip-hex" id="chosen-hex"></span>
     </div>
 
-    <section class="actions toolbar" aria-label="Filters">
+    <!-- category buttons. The one with class="picked" is black. -->
+    <section class="actions">
       <ul class="categories" id="categories">
-        <li><button type="button" class="btn btn-plain btn-small" data-category="foundation" aria-pressed="true">Foundation</button></li>
-        <li><button type="button" class="btn btn-plain btn-small" data-category="concealer" aria-pressed="false">Concealer</button></li>
-        <li><button type="button" class="btn btn-plain btn-small" data-category="blush" aria-pressed="false">Blush</button></li>
-        <!-- hidden for now: bronzer and lip don't have data yet
-        <li><button type="button" class="btn btn-plain btn-small" data-category="bronzer" disabled>Bronzer &middot; soon</button></li>
-        <li><button type="button" class="btn btn-plain btn-small" data-category="lip" disabled>Lip &middot; soon</button></li>
-        -->
+        <li><button type="button" class="btn btn-plain btn-small picked" data-category="foundation">Foundation</button></li>
+        <li><button type="button" class="btn btn-plain btn-small" data-category="concealer">Concealer</button></li>
+        <li><button type="button" class="btn btn-plain btn-small" data-category="blush">Blush</button></li>
       </ul>
     </section>
 
-    <!-- hidden for now: every shade is a curated pick, so this box isn't needed
-    <label class="check small">
-      <input type="checkbox" id="include-unreviewed">
-      Include unreviewed proposals (not verified)
-    </label>
-    -->
-
-    <!-- hidden for now: the brand count and goal line
-    <section class="coverage count" id="coverage" aria-label="Catalog coverage" hidden>
-      <span><strong id="brand-count">0</strong> brands for this tone</span>
-      <span class="small" id="goal-text">Goal: 8 to 10 brands per tone</span>
-    </section>
-    -->
-
-    <section id="results" aria-live="polite" aria-busy="true">
-      <div class="status" id="status">
-        <h2 id="status-title">Loading</h2>
-        <p id="status-text">Finding matches for your tone.</p>
+    <!-- the results: a message box, then the cards -->
+    <section id="results">
+      <div class="status" id="status" hidden>
+        <h2 id="status-title"></h2>
+        <p id="status-text"></p>
       </div>
       <ul class="cards" id="card-list"></ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="small">Recommendations are potential matches based on a reviewed catalog, not guarantees. Every match links to the product.</p>
+    <p class="small">Recommendations are potential matches based on your skin tone. Every match links to the product!</p>
   </footer>
 
-  <!-- the layout of ONE result card. The words are filled in by js/recommendations.js from the API. -->
   <template id="card-template">
     <li class="card">
-      <!-- hidden for now: no shade colors yet
-      <div class="card-swatch"><span class="card-swatch-label"></span></div>
-      -->
+ 
       <div class="card-body">
-        <p class="label card-brand"></p>
+        <p class="card-brand"></p>
         <h3 class="card-product"></h3>
         <p class="card-shade"></p>
         <p class="card-meta card-wording"></p>
         <p class="card-meta card-match"></p>
-        <!-- hidden for now: the "Curated pick" badge
-        <span class="badge card-status"></span>
-        -->
         <div class="card-links"></div>
-        <button type="button" class="btn btn-plain btn-small card-save" aria-pressed="false">Save</button>
+        <button type="button" class="btn btn-plain btn-small card-save">Save</button>
       </div>
     </li>
   </template>
@@ -100,3 +78,5 @@
   <script src="js/nav.js"></script>
 </body>
 </html>
+
+<!-- still need bronzer and lip -->
