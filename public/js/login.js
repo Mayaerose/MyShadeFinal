@@ -1,15 +1,15 @@
 // login.js: on the Log in and Sign up pages, sends the form to the server and goes back where you came from.
 
-var authForm = document.querySelector('#auth-form')
-var authError = document.querySelector('#auth-error')
+const authForm = document.querySelector('#auth-form')
+const authError = document.querySelector('#auth-error')
 
 // the form says which page this is: data-action="login" or data-action="signup"
-var action = authForm.dataset.action
+const action = authForm.dataset.action
 
 // where to go after logging in (the ?next= part of the address). Only pages on this site are allowed.
 function pageToGoBackTo() {
-  var next = new URLSearchParams(location.search).get('next')
-  var isOurPage = next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
+  const next = new URLSearchParams(location.search).get('next')
+  const isOurPage = next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
   if (isOurPage) {
     return next
   }
@@ -31,7 +31,7 @@ authForm.addEventListener('submit', function (event) {
   event.preventDefault() // stop the page from reloading
   authError.hidden = true
 
-  var response // kept so we can check it worked in the next step
+  let response // kept so we can check it worked in the next step
 
   fetch('/api/' + action, {
     method: 'POST',

@@ -99,12 +99,12 @@ a {
   max-width: 1200px;
 }
 
-/* the big handwritten page titles */
+/* the big page titles */
 .title {
-  font-family: 'Mrs Saint Delafield', cursive;
-  font-weight: 400;
-  font-size: 4.6rem;
-  text-transform: none;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  text-transform: uppercase;
   letter-spacing: 0;
   text-align: center;
   line-height: 1;

@@ -1,5 +1,5 @@
-// starts the Express server, connects to MongoDB, and sets up logins and the routes.
-require('dotenv').config() // reads MONGODB_URI, SESSION_SECRET and ADMIN_API_KEY from the .env file
+// Connects Everything:starts the Express server, connects to MongoDB, and sets up logins and the routes.
+require('dotenv').config() //  Reads the mongo, session secret, and admin key
 const crypto = require('crypto')
 const express = require('express')
 const mongoose = require('mongoose')
@@ -23,7 +23,6 @@ require('./config/passport')(passport)
 app.set('trust proxy', 1)
 app.use(express.json()) 
 app.use(express.static('public')) 
-app.use('/docs', express.static('docs')) 
 
 // keeps track of who is logged in (Mongo) 
 let sessionStore

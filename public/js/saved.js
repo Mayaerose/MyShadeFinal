@@ -1,13 +1,13 @@
 // js for saved stuff 
 
-var savedList = document.querySelector('#saved-list')
-var savedEmpty = document.querySelector('#saved-empty')
-var savedLogin = document.querySelector('#saved-login')
-var savedTemplate = document.querySelector('#saved-template')
+const savedList = document.querySelector('#saved-list')
+const savedEmpty = document.querySelector('#saved-empty')
+const savedLogin = document.querySelector('#saved-login')
+const savedTemplate = document.querySelector('#saved-template')
 
 // make one saved-product card by copying the <template> in the HTML
 function makeSavedCard(product) {
-  var card = savedTemplate.content.firstElementChild.cloneNode(true)
+  const card = savedTemplate.content.firstElementChild.cloneNode(true)
   card.querySelector('.card-brand').textContent = product.brand
   card.querySelector('.card-product').textContent = product.productName
   card.querySelector('.card-shade').textContent = product.shadeName
@@ -15,7 +15,7 @@ function makeSavedCard(product) {
 
   // the  link opens the brand's website in a new tab
   if (product.productUrl) {
-    var link = document.createElement('a')
+    const link = document.createElement('a')
     link.href = product.productUrl
     link.textContent = 'Product'
     link.target = '_blank'
@@ -24,7 +24,7 @@ function makeSavedCard(product) {
   }
 
   // the remove button un-saves it and takes the card away
-  var removeButton = card.querySelector('.card-save')
+  const removeButton = card.querySelector('.card-save')
 
   removeButton.addEventListener('click', function () {
     removeButton.disabled = true

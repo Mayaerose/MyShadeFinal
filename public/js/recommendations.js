@@ -1,19 +1,19 @@
 // recommendations.js: on the Your looks page, gets the matches for your tone and shows them as cards.
 
 // the tone number from the address, like recommendations.html?tone=6
-var toneLevel = new URLSearchParams(window.location.search).get('tone')
-var category = 'foundation'
+const toneLevel = new URLSearchParams(window.location.search).get('tone')
+let category = 'foundation'
 
-var statusBox = document.querySelector('#status')
-var statusTitle = document.querySelector('#status-title')
-var statusText = document.querySelector('#status-text')
-var cardList = document.querySelector('#card-list')
-var cardTemplate = document.querySelector('#card-template')
-var categoryButtons = document.querySelectorAll('#categories button')
+const statusBox = document.querySelector('#status')
+const statusTitle = document.querySelector('#status-title')
+const statusText = document.querySelector('#status-text')
+const cardList = document.querySelector('#card-list')
+const cardTemplate = document.querySelector('#card-template')
+const categoryButtons = document.querySelectorAll('#categories button')
 
 // true if the tone is a number from 1 to 10
 function isValidTone() {
-  var number = Number(toneLevel)
+  const number = Number(toneLevel)
   return Number.isInteger(number) && number >= 1 && number <= 10
 }
 
@@ -31,7 +31,7 @@ function showServerError() {
 
 // fill in the big square at the top with the tone you picked
 function showChosenTone(tone) {
-  var box = document.querySelector('#chosen-tone')
+  const box = document.querySelector('#chosen-tone')
   box.style.backgroundColor = tone.hex
   box.style.color = tone.textColor
 
@@ -42,7 +42,7 @@ function showChosenTone(tone) {
 
 // make one product card by copying the <template> in the HTML
 function makeCard(product) {
-  var card = cardTemplate.content.firstElementChild.cloneNode(true)
+  const card = cardTemplate.content.firstElementChild.cloneNode(true)
 
   // textContent (not innerHTML) so the data is always shown as plain text
   card.querySelector('.card-brand').textContent = product.brand
@@ -59,7 +59,7 @@ function makeCard(product) {
 
   // the Product link opens the brand's website in a new tab
   if (product.productUrl) {
-    var link = document.createElement('a')
+    const link = document.createElement('a')
     link.href = product.productUrl
     link.textContent = 'Product'
     link.target = '_blank'
@@ -68,7 +68,7 @@ function makeCard(product) {
   }
 
   // the Save button
-  var saveButton = card.querySelector('.card-save')
+  const saveButton = card.querySelector('.card-save')
   showSaveState(saveButton, isSaved(product.id))
 
   saveButton.addEventListener('click', function () {
@@ -105,8 +105,8 @@ function showCards(products) {
 
 // ask the server for the matches for this tone and category
 function loadRecommendations() {
-  var url = '/api/recommendations?skinTone=' + toneLevel + '&category=' + category
-  var response // kept so we can check it worked in the next step
+  const url = '/api/recommendations?skinTone=' + toneLevel + '&category=' + category
+  let response // kept so we can check it worked in the next step
 
   fetch(url)
     .then(function (res) {

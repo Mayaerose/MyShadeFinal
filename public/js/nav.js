@@ -1,13 +1,13 @@
 // nav.js: on every page, puts "Log in" or "your email + Log out" in the top menu.
 
-var accountSpot = document.querySelector('#account-links')
+const accountSpot = document.querySelector('#account-links')
 
 // logged out: show a "Log in" link that brings you back to this page afterward
 function showLoggedOut() {
-  var loginLink = document.createElement('a')
+  const loginLink = document.createElement('a')
   loginLink.textContent = 'Log in'
 
-  var onLoginOrSignup = location.pathname.endsWith('/login.html') || location.pathname.endsWith('/signup.html')
+  const onLoginOrSignup = location.pathname.endsWith('/login.html') || location.pathname.endsWith('/signup.html')
   if (onLoginOrSignup) {
     loginLink.href = 'login.html' + location.search // keep the same "come back to" page
   } else {
@@ -20,11 +20,11 @@ function showLoggedOut() {
 
 // logged in: show their email and a "Log out" button
 function showLoggedIn(user) {
-  var email = document.createElement('span')
+  const email = document.createElement('span')
   email.className = 'small account-email'
   email.textContent = user.email
 
-  var logoutButton = document.createElement('button')
+  const logoutButton = document.createElement('button')
   logoutButton.type = 'button'
   logoutButton.className = 'link-btn'
   logoutButton.textContent = 'Log out'

@@ -4,7 +4,8 @@ const fs = require('fs')
 const path = require('path')
 const { parse } = require('csv-parse/sync')
 
-// read the CSV into a list of rows 
+// read the CSV into a list of rows
+const csvFile = path.join(__dirname, '../data/shade-matcher-10-tone-recommendations.csv')
 const rows = parse(fs.readFileSync(csvFile), { columns: true, bom: true, skip_empty_lines: true })
 
 function cleanCell(value) {

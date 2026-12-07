@@ -1,7 +1,7 @@
 // saved-store.js: shared Save-button helpers that talk to the /api/saved routes for the logged-in user.
 
 // null = not logged in. Otherwise a list of the ids of the products this person saved.
-var savedIds = null
+let savedIds = null
 
 // ask the server who's logged in and what they saved. Logged out = savedIds stays null.
 function loadSavedIds() {
@@ -41,14 +41,14 @@ function isSaved(id) {
 
 // go to the login page, and come back to this page after logging in
 function goToLogin() {
-  var thisPage = location.pathname + location.search
+  const thisPage = location.pathname + location.search
   location.href = 'login.html?next=' + encodeURIComponent(thisPage)
 }
 
 // save the product, or un-save it if it's already saved. Gives back true if it's now saved.
 function toggleSaved(id) {
-  var wasSaved = isSaved(id)
-  var method = 'POST' // POST = save
+  const wasSaved = isSaved(id)
+  let method = 'POST' // POST = save
   if (wasSaved) {
     method = 'DELETE' // DELETE = un-save
   }
