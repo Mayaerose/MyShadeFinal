@@ -6,9 +6,7 @@ VIEW APP HERE: https://myshadefinal.onrender.com
 
 ## Screenshot
 
-<!-- To add a screenshot: save the image in a folder named "screenshots", then replace this line with
-![Full-Look Makeup Matcher](screenshots/your-file-name.jpg) -->
-[MyShade](assets/screengrab.jpg)
+![Full-Look Makeup Matcher](public/assets/screengrab/screengrab.png)
 
 ## Features
 
