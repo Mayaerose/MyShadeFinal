@@ -2,6 +2,13 @@
 const express = require('express')
 const skinTones = require('../../config/skinTones')
 const helpers = require('./helpers')
+const { rateLimit } = require('express-rate-limit')
+const photoLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 20,
+  message: { error: 'photo-rate-limit', message: 'Too many photo attempts. Try again in a few minutes or pick a swatch.' }
+})
+
 
 const router = express.Router()
 
@@ -22,7 +29,7 @@ function photoFailed(res) {
 }
 
 // POST /api/analyze-photo   body: { "image": "data:image/jpeg;base64,..." }
-router.post('/analyze-photo', (req, res) => {
+router.post('/analyze-photo', photoLimiter, (req, res) => {
   const image = (req.body || {}).image
   const key = process.env.OPENROUTER_API_KEY
 
