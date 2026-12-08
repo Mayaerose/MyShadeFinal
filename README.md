@@ -4,7 +4,7 @@ A makeup recommendation app for people of color, with particular care for deeper
 
 VIEW APP HERE: https://myshadefinal.onrender.com
 
-## Screenshot
+## Demo Photo
 
 ![Full-Look Makeup Matcher](public/assets/screengrab/screengrab.png)
 
