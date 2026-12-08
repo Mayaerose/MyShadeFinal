@@ -8,7 +8,7 @@
   <title>Choose your tone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -27,7 +27,7 @@
     <div class="home">
 
       <section class="home-left">
-        <h1 class="title" id="page-title">Choose your tone</h1>
+        <h1 class="title" id="page-title">CHOOSE YOUR TONE</h1>
         <p>Select the swatch closest to your skin. We'll show makeup that is made to blend and show up on you.</p>
 
         <form id="tone-form" action="recommendations.html" method="get">
@@ -140,8 +140,13 @@
             <button type="submit" class="btn">See my looks</button>
           </div>
         </form>
-
         <p class="small">Screens and lighting change how color looks. If you sit between two swatches, pick one, then try its neighbor on the next page.</p>
+
+        <!-- photo upload: photo-upload.js sends the photo to the server, then goes to look.html -->
+        <p class="small">Or upload a photo and we'll find your shade. Your photo is sent to OpenRouter, an AI service, to find your shade. We do not save it.</p>
+        <label class="btn btn-plain" for="photo-input">Upload a photo</label>
+        <input type="file" accept="image/*" id="photo-input" hidden>
+        <p class="small" id="photo-message"></p>
       </section>
 
       <!-- right side: photo -->
@@ -158,5 +163,6 @@
 
   <script src="js/tone-picker.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/photo-upload.js"></script>
 </body>
 </html>

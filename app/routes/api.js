@@ -96,6 +96,55 @@ router.get('/recommendations', (req, res) => {
     .catch(err => helpers.handleDatabaseError(res, err))
 })
 
+// GET /api/look?skinTone=6
+// One random approved product for each category (foundation, concealer, blush, bronzer, lip).
+router.get('/look', (req, res) => {
+  const level = helpers.parseLevel(req.query.skinTone)
+
+  if (!level) {
+    return helpers.badSkinTone(res)
+  }
+  if (!helpers.databaseReady()) {
+    return helpers.setupNeeded(res)
+  }
+
+  // only the categories that have data
+  const readyCategories = categories.filter(category => category.ready)
+
+  // one search per category, all at the same time
+  const searches = readyCategories.map(category => {
+    return ProductShade.find({ category: category.id, reviewStatus: 'approved', 'toneMatches.level': level })
+  })
+
+  Promise.all(searches)
+    .then(lists => {
+      const tone = skinTones[level - 1]
+
+      const looks = readyCategories.map((category, index) => {
+        const list = lists[index]
+        let product = null
+
+        // pick one at random (if there are any)
+        if (list.length > 0) {
+          const randomShade = list[Math.floor(Math.random() * list.length)]
+          product = helpers.formatProduct(randomShade)
+          product.toneMatch = randomShade.toneMatches.find(match => match.level === level)
+        }
+
+        return { category: category.id, label: category.label, product: product }
+      })
+
+      res.json({
+        skinTone: { level: tone.level, name: tone.name, hex: tone.hex, textColor: tone.textColor },
+        looks: looks
+      })
+    })
+    .catch(err => helpers.handleDatabaseError(res, err))
+})
+
+// /api/photo: analyze-photo (photo.js)
+router.use(require('./photo'))
+
 // /api/products: add, read, change and delete products (products.js)
 router.use('/products', require('./products'))
 

@@ -492,6 +492,24 @@ button:disabled {
 }
 
 /******************************************
+/* LOOK PAGE (shade from a photo)
+/*******************************************/
+
+/* the category name at the top of each card, like "Foundation" */
+.card-category {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ccc;
+}
+
+.look-note {
+  text-align: center;
+  margin: 12px 0;
+}
+
+/******************************************
 /* LOG IN AND SIGN UP PAGES
 /*******************************************/
 

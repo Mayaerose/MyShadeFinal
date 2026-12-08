@@ -1,4 +1,5 @@
 // seed.js: reads the shade CSV in the data folder and loads the shades into MongoDB.
+// imports new makeup shades from your spreadsheet into MongoDB for review.
 require('dotenv').config()
 const fs = require('fs')
 const path = require('path')

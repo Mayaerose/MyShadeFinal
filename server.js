@@ -21,7 +21,7 @@ if (!sessionSecret) {
 require('./config/passport')(passport)
 
 app.set('trust proxy', 1)
-app.use(express.json()) 
+app.use(express.json({ limit: '5mb' })) // 5mb so a photo can be sent
 app.use(express.static('public')) 
 
 // keeps track of who is logged in (Mongo) 
