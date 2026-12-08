@@ -1,139 +1,165 @@
-// Recommendations page: reads ?tone=N, asks the API for matches, and shows them as cards.
-// Uses fetch().then().catch() only.
+// recommendations.js: on the Your looks page, gets the matches for your tone and shows them as cards.
 
-var params = new URLSearchParams(window.location.search)
-var toneLevel = params.get('tone')
-var category = 'foundation'
+// the tone number from the address, like recommendations.html?tone=6
+const toneLevel = new URLSearchParams(window.location.search).get('tone')
+let category = 'foundation'
 
-var resultsSection = document.querySelector('#results')
-var statusBox = document.querySelector('#status')
-var statusTitle = document.querySelector('#status-title')
-var statusText = document.querySelector('#status-text')
-var cardList = document.querySelector('#card-list')
-var cardTemplate = document.querySelector('#card-template')
-var coverage = document.querySelector('#coverage')
-var brandCount = document.querySelector('#brand-count')
-var goalText = document.querySelector('#goal-text')
-var unreviewedBox = document.querySelector('#include-unreviewed')
+const statusBox = document.querySelector('#status')
+const statusTitle = document.querySelector('#status-title')
+const statusText = document.querySelector('#status-text')
+const cardList = document.querySelector('#card-list')
+const cardTemplate = document.querySelector('#card-template')
+const categoryButtons = document.querySelectorAll('#categories button')
 
-// show a message in the status box (loading, empty, error, setup needed)
-function showStatus (title, text) {
+// true if the tone is a number from 1 to 10
+function isValidTone() {
+  const number = Number(toneLevel)
+  return Number.isInteger(number) && number >= 1 && number <= 10
+}
+
+// show a message (like "No matches yet") instead of cards
+function showStatus(title, text) {
   statusTitle.textContent = title
   statusText.textContent = text
   statusBox.hidden = false
-  cardList.replaceChildren()
-  coverage.hidden = true
-  resultsSection.setAttribute('aria-busy', 'false')
+  cardList.innerHTML = ''
 }
 
-// make one card from the template. textContent is used so nothing from the data can act like HTML.
-function makeCard (item, verified) {
-  var card = cardTemplate.content.firstElementChild.cloneNode(true)
-  card.querySelector('.card-brand').textContent = item.brand
-  card.querySelector('.card-product').textContent = item.productName
-  card.querySelector('.card-shade').textContent = item.shadeName
+function showServerError() {
+  showStatus('We could not reach the server', 'Check that the server is running, then refresh the page.')
+}
 
-  var wording = [item.brandDepthLabel, item.brandUndertone].filter(Boolean).join(' / ')
-  card.querySelector('.card-wording').textContent = wording ? 'Brand wording: ' + wording : ''
+// fill in the big square at the top with the tone you picked
+function showChosenTone(tone) {
+  const box = document.querySelector('#chosen-tone')
+  box.style.backgroundColor = tone.hex
+  box.style.color = tone.textColor
 
-  var match = item.toneMatch
-  card.querySelector('.card-match').textContent = match ? 'Our match: ' + match.confidence + ' confidence' : ''
+  document.querySelector('#chosen-name').textContent = tone.name
+  document.querySelector('#chosen-number').textContent = String(tone.level).padStart(2, '0') // 6 -> "06"
+  document.querySelector('#chosen-hex').textContent = tone.hex
+}
 
-  var swatch = card.querySelector('.card-swatch')
-  var swatchLabel = card.querySelector('.card-swatch-label')
-  if (item.shadeColor) {
-    swatch.style.setProperty('--shade', item.shadeColor)
-    swatchLabel.textContent = item.shadeColor
-  } else {
-    swatchLabel.textContent = 'Color not sourced'
+// make one product card by copying the <template> in the HTML
+function makeCard(product) {
+  const card = cardTemplate.content.firstElementChild.cloneNode(true)
+
+  // textContent (not innerHTML) so the data is always shown as plain text
+  card.querySelector('.card-brand').textContent = product.brand
+  card.querySelector('.card-product').textContent = product.productName
+  card.querySelector('.card-shade').textContent = product.shadeName
+  card.querySelector('.card-match').textContent = 'Our match: ' + product.toneMatch.confidence + ' confidence'
+
+  // the brand's own words for the shade, like "Medium / Warm" (most products don't have this yet)
+  if (product.brandDepthLabel && product.brandUndertone) {
+    card.querySelector('.card-wording').textContent = 'Brand wording: ' + product.brandDepthLabel + ' / ' + product.brandUndertone
+  } else if (product.brandDepthLabel || product.brandUndertone) {
+    card.querySelector('.card-wording').textContent = 'Brand wording: ' + (product.brandDepthLabel || product.brandUndertone)
   }
 
-  var badge = card.querySelector('.card-status')
-  badge.textContent = verified ? 'Reviewed' : 'Unreviewed proposal'
-  if (!verified) badge.classList.add('badge-unverified')
+  // the Product link opens the brand's website in a new tab
+  if (product.productUrl) {
+    const link = document.createElement('a')
+    link.href = product.productUrl
+    link.textContent = 'Product'
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    card.querySelector('.card-links').appendChild(link)
+  }
 
-  var links = card.querySelector('.card-links')
-  addLink(links, item.productUrl, 'Product')
-  addLink(links, item.sourceUrl, 'Source')
+  // the Save button
+  const saveButton = card.querySelector('.card-save')
+  showSaveState(saveButton, isSaved(product.id))
+
+  saveButton.addEventListener('click', function () {
+    // not logged in: go to the login page first
+    if (!savedIds) {
+      goToLogin()
+      return
+    }
+
+    saveButton.disabled = true
+    toggleSaved(product.id)
+      .then(function (saved) {
+        showSaveState(saveButton, saved)
+        saveButton.disabled = false
+      })
+      .catch(function () {
+        saveButton.textContent = 'Try again'
+        saveButton.disabled = false
+      })
+  })
+
   return card
 }
 
-function addLink (box, url, text) {
-  if (!url) return
-  var a = document.createElement('a')
-  a.href = url
-  a.textContent = text
-  a.target = '_blank'
-  a.rel = 'noopener noreferrer'
-  box.appendChild(a)
+// put all the cards on the page
+function showCards(products) {
+  statusBox.hidden = true
+  cardList.innerHTML = ''
+
+  products.forEach(function (product) {
+    cardList.appendChild(makeCard(product))
+  })
 }
 
-// ask the API for the matches
-function loadRecommendations () {
-  resultsSection.setAttribute('aria-busy', 'true')
-  showStatus('Loading', 'Finding matches for your tone.')
-  resultsSection.setAttribute('aria-busy', 'true')
-
-  var url = '/api/recommendations?skinTone=' + encodeURIComponent(toneLevel) + '&category=' + category
-  if (unreviewedBox.checked) url += '&status=needs-review'
+// ask the server for the matches for this tone and category
+function loadRecommendations() {
+  const url = '/api/recommendations?skinTone=' + toneLevel + '&category=' + category
+  let response // kept so we can check it worked in the next step
 
   fetch(url)
-    .then(function (response) {
-      return response.json().then(function (body) {
-        return { ok: response.ok, status: response.status, body: body }
-      })
+    .then(function (res) {
+      response = res
+      return res.json()
     })
-    .then(function (answer) {
-      if (answer.status === 503) {
-        // database not connected: keep the box but leave it empty
-        return showStatus('', '')
-      }
-      if (!answer.ok) {
-        return showStatus('We could not load matches', answer.body.message || 'Please try again.')
-      }
-      var data = answer.body
-      if (data.count === 0) {
-        return showStatus('No matches yet', data.message)
-      }
-      statusBox.hidden = true
-      cardList.replaceChildren()
-      data.results.forEach(function (item) {
-        cardList.appendChild(makeCard(item, data.verified))
-      })
-      brandCount.textContent = data.brandCount
-      goalText.textContent = 'Goal: ' + data.brandGoal.min + ' to ' + data.brandGoal.max + ' brands per tone' + (data.brandGoal.met ? '' : ' (not reached yet)')
-      coverage.hidden = false
-      resultsSection.setAttribute('aria-busy', 'false')
-    })
-    .catch(function () {
-      showStatus('We could not reach the server', 'Check that the server is running, then refresh the page.')
-    })
-}
-
-// show the chosen tone, then load matches
-function start () {
-  if (!/^([1-9]|10)$/.test(String(toneLevel))) {
-    return showStatus('Choose a tone first', 'Go back and pick one of the ten swatches to see your looks.')
-  }
-  fetch('/api/skin-tones')
-    .then(function (response) { return response.json() })
     .then(function (data) {
-      var tone = data.skinTones[Number(toneLevel) - 1]
-      document.querySelector('#chosen-chip').style.setProperty('--tone', tone.hex)
-      document.querySelector('#chosen-chip').style.setProperty('--ink', tone.textColor)
-      document.querySelector('#chosen-chip').setAttribute('aria-label', 'Color of ' + tone.name)
-      document.querySelector('#chosen-name').textContent = tone.name
-      document.querySelector('#chosen-number').textContent = String(tone.level).padStart(2, '0')
-      document.querySelector('#chosen-hex').textContent = tone.hex
-      loadRecommendations()
+      if (response.status === 503) {
+        showStatus('', '') // no database connected: leave the box empty
+      } else if (!response.ok) {
+        showStatus('We could not load matches', data.message || 'Please try again.')
+      } else if (data.count === 0) {
+        showStatus('No matches yet', data.message)
+      } else {
+        showCards(data.results)
+      }
     })
-    .catch(function () {
-      showStatus('We could not reach the server', 'Check that the server is running, then refresh the page.')
-    })
+    .catch(showServerError)
 }
 
-unreviewedBox.addEventListener('change', function () {
-  if (/^([1-9]|10)$/.test(String(toneLevel))) loadRecommendations()
+// Foundation / Concealer / Blush buttons: the picked one turns black and its matches load
+categoryButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    category = button.dataset.category
+
+    categoryButtons.forEach(function (otherButton) {
+      otherButton.classList.remove('picked')
+    })
+    button.classList.add('picked')
+
+    if (isValidTone()) {
+      loadRecommendations()
+    }
+  })
 })
 
-start()
+// this runs first when the page opens
+if (!isValidTone()) {
+  showStatus('Choose a tone first', 'Go back and pick one of the ten swatches to see your looks.')
+} else {
+  // 1. find out what this person already saved (so Save buttons start right)
+  // 2. get the tone's color and name
+  // 3. load the matches
+  loadSavedIds()
+    .then(function () {
+      return fetch('/api/skin-tones')
+    })
+    .then(function (res) {
+      return res.json()
+    })
+    .then(function (data) {
+      showChosenTone(data.skinTones[Number(toneLevel) - 1])
+      loadRecommendations()
+    })
+    .catch(showServerError)
+}

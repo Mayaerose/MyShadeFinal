@@ -1,17 +1,17 @@
-// Choose-your-tone page: shows which tone is selected and lets you clear it.
-// The page works without this file too: the form still goes to recommendations.html?tone=N.
+// tone picker 
 
-var form = document.querySelector('#tone-form')
-var selectionText = document.querySelector('#selection-text')
-var clearButton = document.querySelector('#clear-button')
-var radios = document.querySelectorAll('input[name="tone"]')
+const form = document.querySelector('#tone-form')
+const selectionText = document.querySelector('#selection-text')
+const clearButton = document.querySelector('#clear-button')
+const radios = document.querySelectorAll('input[name="tone"]')
 
-// say which tone is picked (in words, not just color)
-function showSelection () {
-  var picked = document.querySelector('input[name="tone"]:checked')
+// write "Selected: Shade 6" or whatever shade was chosen
+function showSelection() {
+  const picked = document.querySelector('input[name="tone"]:checked')
+
   if (picked) {
-    var tile = picked.parentNode.querySelector('.tone-name')
-    selectionText.textContent = 'Selected: ' + tile.textContent
+    const shadeName = picked.parentNode.querySelector('.chip-name').textContent
+    selectionText.textContent = 'Selected: ' + shadeName
     clearButton.hidden = false
   } else {
     selectionText.textContent = 'No tone selected yet'
@@ -19,20 +19,24 @@ function showSelection () {
   }
 }
 
+// update the words every time a swatch is clicked
 radios.forEach(function (radio) {
   radio.addEventListener('change', showSelection)
 })
 
+// un-picking a shade 
 clearButton.addEventListener('click', function () {
   form.reset()
   showSelection()
 })
 
-// if you come back with ?tone=6 in the address, pre-select it
-var params = new URLSearchParams(window.location.search)
-var wanted = params.get('tone')
-if (wanted) {
-  var match = document.querySelector('input[name="tone"][value="' + wanted + '"]')
-  if (match) match.checked = true
+
+const toneInAddress = new URLSearchParams(window.location.search).get('tone')
+if (toneInAddress) {
+  const matchingRadio = document.querySelector('input[name="tone"][value="' + toneInAddress + '"]')
+  if (matchingRadio) {
+    matchingRadio.checked = true
+  }
 }
+
 showSelection()

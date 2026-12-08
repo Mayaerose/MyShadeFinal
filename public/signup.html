@@ -1,0 +1,55 @@
+<!-- sign up page /making a new account -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign up to save the makeup you like.">
+  <title>Sign up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- top menu -->
+  <header class="topbar">
+    <a class="brand-link" href="index.html">Full Look</a>
+    <nav>
+      <a href="index.html">Choose your tone</a>
+      <a href="saved.html">Saved</a>
+      <span class="account" id="account-links"></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap auth">
+    <h1 class="title">Sign up</h1>
+
+    <!-- login.js sends this form and data-action says which: login or signup. -->
+    <form id="auth-form" class="auth-form" data-action="signup" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="small hint">At least 8 characters.</p>
+
+      <!-- if someone puts in the wrong password -->
+      <p class="auth-error" id="auth-error" hidden></p>
+
+      <button class="btn" type="submit">Make my account</button>
+    </form>
+
+    <p class="small auth-switch">Already have an account? <a class="keep-next" href="login.html">Log in</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="small">Log in to save the makeup you like and see it on any device.</p>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

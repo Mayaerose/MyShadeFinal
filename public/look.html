@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- look.html: the page you land on after uploading a photo. It shows your shade and one product for each category. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your shade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- top menu -->
+  <header class="topbar">
+    <a class="brand-link" href="index.html">Full Look</a>
+    <nav>
+      <a href="index.html">Choose your tone</a>
+      <a href="saved.html">Saved</a>
+      <!-- nav.js puts "Log in" or "Log out" here -->
+      <span class="account" id="account-links"></span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p class="small back"><a href="index.html">&larr; Try another photo</a></p>
+
+    <h1 class="title">Your shade</h1>
+
+    <!-- the shade we found. look.js fills in the color and words. -->
+    <div class="chosen-tone" id="chosen-tone">
+      <span class="chip-name" id="chosen-name"></span>
+      <span class="chip-number" id="chosen-number"></span>
+      <span class="chip-hex" id="chosen-hex"></span>
+    </div>
+
+    <p class="small look-note">This is an estimate from your photo. Lighting changes how color looks. Not quite right? <a href="index.html">Choose a swatch yourself</a>.</p>
+
+    <!-- error message (hidden unless something goes wrong) -->
+    <div class="status" id="status" hidden>
+      <h2 id="status-title"></h2>
+      <p id="status-text"></p>
+    </div>
+
+    <!-- one card for each category -->
+    <ul class="cards" id="card-list"></ul>
+
+    <p class="look-note"><a class="btn btn-plain btn-small" id="more-link" href="recommendations.html">See more matches for this shade</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="small">Recommendations are potential matches based on your skin tone. Every match links to the product!</p>
+  </footer>
+
+  <!-- the layout of ONE product card. look.js copies it for each category. -->
+  <template id="card-template">
+    <li class="card">
+      <div class="card-body">
+        <h2 class="card-category"></h2>
+        <p class="card-brand"></p>
+        <h3 class="card-product"></h3>
+        <p class="card-shade"></p>
+        <p class="card-meta card-wording"></p>
+        <p class="card-meta card-match"></p>
+        <div class="card-links"></div>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/look.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
